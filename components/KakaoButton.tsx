@@ -33,7 +33,7 @@ export default function KakaoButton({ label, variant = "button" }: Props) {
         카카오톡 채널 주소가 아직 연결되지 않았어요. 채널을 만든 뒤 주소(pf.kakao.com/…)를 넣으면 이 버튼이 바로
         상담창으로 연결됩니다.
       </p>
-      <button className="btn yel" type="button" onClick={() => dlg.current?.close()}>
+      <button className="btn" type="button" onClick={() => dlg.current?.close()}>
         확인
       </button>
     </dialog>

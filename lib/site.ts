@@ -18,10 +18,11 @@ export type ThumbKind = "wide" | "split" | "shop";
 
 // 구성을 보여주기 위한 예시 작업물입니다. 실제 작업물로 바꿔 넣으세요.
 export const works: { title: string; desc: string; colors: [string, string, string, string]; kind: ThumbKind }[] = [
-  { title: "동네 카페 홈페이지", desc: "메뉴 소개 · 매장 위치 · 예약", colors: ["#fff4e6", "#f3d9b8", "#c2551f", "#3b2414"], kind: "wide" },
-  { title: "치과 병원 홈페이지", desc: "진료 안내 · 의료진 소개 · 상담 예약", colors: ["#eef7ff", "#cfe6fb", "#1677d2", "#0d2a47"], kind: "split" },
-  { title: "핸드메이드 쇼핑몰", desc: "상품 진열 · 장바구니 · 결제", colors: ["#fff0f3", "#ffd6df", "#d6336c", "#3d1020"], kind: "shop" },
-  { title: "인테리어 회사 소개", desc: "시공 사례 · 견적 문의", colors: ["#f1f3ef", "#d9dfd3", "#3f6b3a", "#1c2619"], kind: "split" },
+  { title: "동네 카페 홈페이지", desc: "메뉴 소개 · 매장 위치 · 예약", colors: ["#fbf7f1", "#c9a27e", "#2b2b2b", "#1d1a17"], kind: "wide" },
+  { title: "치과 병원 홈페이지", desc: "진료 안내 · 의료진 소개 · 상담 예약", colors: ["#ffffff", "#cdd9e3", "#1e4d78", "#14212d"], kind: "split" },
+  { title: "핸드메이드 쇼핑몰", desc: "상품 진열 · 장바구니 · 결제", colors: ["#fdf6f4", "#e8c4bb", "#9c3d2e", "#2a1612"], kind: "shop" },
+  { title: "인테리어 회사 소개", desc: "시공 사례 · 견적 문의", colors: ["#f4f2ee", "#a9b3a1", "#111111", "#151515"], kind: "wide" },
+  { title: "법률 사무소 홈페이지", desc: "업무 분야 · 변호사 소개 · 상담 신청", colors: ["#ffffff", "#bfc3c9", "#1b2a3a", "#111111"], kind: "split" },
 ];
 
 export const steps = [

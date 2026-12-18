@@ -106,7 +106,7 @@ export default function QuoteForm() {
           {err}
         </p>
       )}
-      <button className="btn yel" type="submit">
+      <button className="btn arrow" type="submit">
         무료 견적 신청하기
       </button>
 
@@ -124,7 +124,7 @@ export default function QuoteForm() {
             >
               메일로 보내기
             </a>
-            <button className="btn yel" type="button" onClick={copy}>
+            <button className="btn" type="button" onClick={copy}>
               {copied || "내용 복사"}
             </button>
           </div>
