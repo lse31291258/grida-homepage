@@ -4,6 +4,8 @@ import WorksRail from "@/components/WorksRail";
 import Process from "@/components/Process";
 import { Logo, ServicesMedia } from "@/components/Art";
 import Header from "@/components/Header";
+import Showcase from "@/components/Showcase";
+import SectionPill from "@/components/SectionPill";
 import Image from "next/image";
 import heroImg from "@/public/hero.webp";
 import { MAIL, faqs, services } from "@/lib/site";
@@ -36,12 +38,7 @@ export default function Home() {
               <KakaoButton label="카카오톡 상담" />
             </div>
           </div>
-          <nav className="pill" aria-label="섹션 바로가기">
-            <a href="#services">서비스</a>
-            <a href="#works">작업물</a>
-            <a href="#process">제작 과정</a>
-            <a href="#faq">자주 묻는 질문</a>
-          </nav>
+          <Showcase />
         </section>
 
         {/* 서비스 */}
@@ -154,6 +151,7 @@ export default function Home() {
         </div>
       </footer>
 
+      <SectionPill />
       <KakaoButton label="상담" variant="float" />
     </>
   );

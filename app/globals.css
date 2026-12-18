@@ -68,20 +68,44 @@ header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 860px) { header nav { display: none; } }
 
 /* 첫 화면 */
-.hero { position: relative; min-height: max(640px, 100svh); display: grid; place-items: center; color: #fff; overflow: hidden; background: #8f5528; }
+.hero { position: relative; color: #fff; overflow: hidden; background: #8f5528; }
 .scene { object-fit: cover; object-position: 50% 62%; }
 .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(20,10,0,.42), rgba(20,10,0,.12) 70%), linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.18) 45%, rgba(0,0,0,.45)); }
-.hero-in { position: relative; text-align: center; padding: 120px max(4vw, 16px) 160px; }
+.hero-in { position: relative; min-height: max(600px, 92svh); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px max(4vw, 16px) 80px; }
 .eyebrow { font-size: clamp(17px, 1.6vw, 22px); margin-bottom: 18px; }
 .hero h1 { font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); max-width: 16ch; margin-inline: auto; text-shadow: 0 2px 28px rgba(0,0,0,.35); }
 .hero .ctas { margin-top: 44px; justify-content: center; }
 .wbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 44px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; border-radius: 2px; }
 .wbtn:hover { background: #f0efed; }
 .hero .btn.kk { border-radius: 2px; min-height: 60px; padding: 0 32px; }
-.pill { position: absolute; left: 50%; bottom: clamp(24px, 6vh, 64px); transform: translateX(-50%); display: flex; gap: 4px; padding: 8px; border-radius: 999px; background: rgba(40,40,40,.78); backdrop-filter: blur(10px); max-width: calc(100% - 32px); overflow-x: auto; scrollbar-width: none; }
+/* 첫 화면 아래 큰 화면 틀 */
+.device-wrap { position: relative; padding-inline: max(4vw, 16px); }
+.device { max-width: 1340px; margin: 0 auto; background: #0d0d0d; border-radius: 40px 40px 0 0; padding: clamp(12px, 1.6vw, 24px) clamp(12px, 1.6vw, 24px) 0; }
+.screen { position: relative; height: clamp(440px, 66vh, 760px); background: #22120a; border-radius: 26px 26px 0 0; overflow: hidden; display: grid; place-items: center; }
+.shots { position: absolute; top: 50%; left: 50%; width: min(50%, 680px); aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
+.shots::after { content: ""; position: absolute; inset: 0; background: rgba(34,18,10,.42); }
+.shot { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.shot.on { opacity: 1; }
+.shot svg { display: block; width: 100%; height: 100%; }
+.roll { position: relative; height: 3.75em; overflow: hidden; font-size: clamp(40px, 8vw, 124px); font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; text-align: center; white-space: nowrap; }
+.track { transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.word { display: block; height: 1.25em; color: rgba(255,255,255,.38); transition: color .9s; }
+.word.on { color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+.pause { position: absolute; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); width: 52px; height: 52px; border: 0; border-radius: 50%; background: #0d0d0d; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.pause svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* 화면 아래 가운데 떠 있는 둥근 메뉴 */
+.pill { position: fixed; left: 50%; bottom: clamp(20px, 4vh, 36px); transform: translateX(-50%); z-index: 35; display: flex; gap: 4px; padding: 8px; border-radius: 999px; background: rgba(32,30,28,.86); backdrop-filter: blur(10px); max-width: calc(100% - 32px); overflow-x: auto; scrollbar-width: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .pill a { flex: none; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-size: 16px; }
 .pill a:hover { background: rgba(255,255,255,.14); }
-@media (max-width: 600px) { .hero-in { padding-bottom: 220px; } .pill { bottom: 96px; } .pill a { padding: 10px 14px; font-size: 15px; } }
+.pill.compact { padding: 0; overflow: visible; flex-direction: column; align-items: center; background: none; box-shadow: none; backdrop-filter: none; }
+.pill.compact > button { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 40px; border: 0; border-radius: 999px; background: rgba(32,30,28,.9); color: #fff; font-size: 17px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.pill.compact svg { width: 20px; height: 20px; transition: transform .2s; }
+.pill.compact svg.up { transform: rotate(180deg); }
+.pill-menu { display: grid; gap: 2px; margin-bottom: 10px; padding: 10px; min-width: 200px; border-radius: 22px; background: rgba(32,30,28,.94); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.pill-menu a { padding: 12px 18px; border-radius: 14px; text-align: center; }
+@media (max-width: 600px) { .screen { height: 460px; } .shots { width: 86%; } .roll { font-size: 46px; } .pill { bottom: 88px; } .pill a { padding: 10px 14px; font-size: 15px; } .pill.compact > button { min-height: 52px; padding: 0 28px; } }
+@media (prefers-reduced-motion: reduce) { .track, .shot, .word { transition: none; } }
 
 /* 서비스: 왼쪽 글, 오른쪽 큰 그림 */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 80px); }
