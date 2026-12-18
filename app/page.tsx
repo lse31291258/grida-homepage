@@ -4,7 +4,8 @@ import WorksRail from "@/components/WorksRail";
 import Process from "@/components/Process";
 import { Logo, ServicesMedia } from "@/components/Art";
 import Header from "@/components/Header";
-import HeroScene from "@/components/HeroScene";
+import Image from "next/image";
+import heroImg from "@/public/hero.webp";
 import { MAIL, faqs, services } from "@/lib/site";
 
 export default function Home() {
@@ -15,7 +16,16 @@ export default function Home() {
       <main id="top">
         {/* 첫 화면: 화면을 꽉 채우는 그림 위에 흰 글씨 */}
         <section className="hero" aria-labelledby="h1">
-          <HeroScene />
+          <Image
+            className="scene"
+            src={heroImg}
+            alt="갈색 가죽 소파 위에 놓인 노트북"
+            fill
+            priority
+            sizes="100vw"
+            placeholder="blur"
+          />
+          <div className="shade" aria-hidden="true" />
           <div className="hero-in">
             <p className="eyebrow">홈페이지 제작</p>
             <h1 id="h1">우리 회사를 가장 잘 보여주는 홈페이지</h1>
