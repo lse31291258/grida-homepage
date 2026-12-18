@@ -54,31 +54,33 @@ button { font: inherit; color: inherit; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .center .ctas { justify-content: center; }
 
-/* 상단 메뉴 */
-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+/* 상단 메뉴: 첫 화면 위에서는 투명, 스크롤하면 흰 바탕 */
+header { position: fixed; inset: 0 0 auto; z-index: 30; color: #fff; transition: background .25s, color .25s; }
+header.solid { background: rgba(255,255,255,.96); color: var(--ink); border-bottom: 1px solid var(--rule); }
+header .wrap { display: flex; align-items: center; gap: 28px; min-height: 72px; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 22px; letter-spacing: -0.04em; text-decoration: none; }
 .logo svg { width: 26px; height: 26px; }
-header nav { display: flex; gap: 26px; }
-header nav a { text-decoration: none; font-size: 15px; }
+header nav { display: flex; gap: 30px; flex: 1; justify-content: center; }
+header nav a { text-decoration: none; font-size: 15px; font-weight: 500; }
 header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
-header .btn { margin-left: auto; min-height: 42px; padding: 0 20px; font-size: 15px; }
+.hbtn { margin-left: auto; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 0; }
+.hbtn:hover { text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 860px) { header nav { display: none; } }
 
 /* 첫 화면 */
-.hero { padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(40px, 5vw, 72px); }
-.eyebrow { font-size: 15px; color: var(--mute); margin-bottom: 20px; }
-.hero h1 { max-width: 15ch; margin-inline: auto; }
-.media { margin-top: clamp(48px, 6vw, 88px); background: var(--soft); border-radius: 4px; overflow: hidden; }
-.media svg { display: block; width: 100%; height: auto; }
-
-/* 섹션 바로가기 */
-.subnav { position: sticky; top: 68px; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); }
-.subnav .wrap { display: flex; align-items: center; gap: 8px; min-height: 60px; overflow-x: auto; }
-.subnav b { font-weight: 500; margin-right: 16px; flex: none; white-space: nowrap; }
-@media (max-width: 700px) { .subnav b { display: none; } }
-.subnav a { flex: none; text-decoration: none; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: var(--soft); }
-.subnav a:hover { background: var(--soft2); }
+.hero { position: relative; min-height: max(640px, 100svh); display: grid; place-items: center; color: #fff; overflow: hidden; background: #8f5528; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-in { position: relative; text-align: center; padding: 120px max(4vw, 16px) 160px; }
+.eyebrow { font-size: clamp(17px, 1.6vw, 22px); margin-bottom: 18px; }
+.hero h1 { font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); max-width: 16ch; margin-inline: auto; text-shadow: 0 2px 28px rgba(0,0,0,.35); }
+.hero .ctas { margin-top: 44px; justify-content: center; }
+.wbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 44px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; border-radius: 2px; }
+.wbtn:hover { background: #f0efed; }
+.hero .btn.kk { border-radius: 2px; min-height: 60px; padding: 0 32px; }
+.pill { position: absolute; left: 50%; bottom: clamp(24px, 6vh, 64px); transform: translateX(-50%); display: flex; gap: 4px; padding: 8px; border-radius: 999px; background: rgba(40,40,40,.78); backdrop-filter: blur(10px); max-width: calc(100% - 32px); overflow-x: auto; scrollbar-width: none; }
+.pill a { flex: none; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-size: 16px; }
+.pill a:hover { background: rgba(255,255,255,.14); }
+@media (max-width: 600px) { .hero-in { padding-bottom: 220px; } .pill { bottom: 96px; } .pill a { padding: 10px 14px; font-size: 15px; } }
 
 /* 서비스: 왼쪽 글, 오른쪽 큰 그림 */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 80px); }

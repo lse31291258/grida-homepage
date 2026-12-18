@@ -2,62 +2,37 @@ import KakaoButton from "@/components/KakaoButton";
 import QuoteForm from "@/components/QuoteForm";
 import WorksRail from "@/components/WorksRail";
 import Process from "@/components/Process";
-import { HeroMedia, Logo, ServicesMedia } from "@/components/Art";
+import { Logo, ServicesMedia } from "@/components/Art";
+import Header from "@/components/Header";
+import HeroScene from "@/components/HeroScene";
 import { MAIL, faqs, services } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
-      <header>
-        <div className="wrap">
-          <a className="logo" href="#top" aria-label="그리다 처음으로">
-            <Logo />
-            그리다
-          </a>
-          <nav aria-label="주요 메뉴">
+      <Header />
+
+      <main id="top">
+        {/* 첫 화면: 화면을 꽉 채우는 그림 위에 흰 글씨 */}
+        <section className="hero" aria-labelledby="h1">
+          <HeroScene />
+          <div className="hero-in">
+            <p className="eyebrow">홈페이지 제작</p>
+            <h1 id="h1">우리 회사를 가장 잘 보여주는 홈페이지</h1>
+            <div className="ctas">
+              <a className="wbtn" href="#quote">
+                무료 견적 받기
+              </a>
+              <KakaoButton label="카카오톡 상담" />
+            </div>
+          </div>
+          <nav className="pill" aria-label="섹션 바로가기">
             <a href="#services">서비스</a>
             <a href="#works">작업물</a>
             <a href="#process">제작 과정</a>
             <a href="#faq">자주 묻는 질문</a>
           </nav>
-          <a className="btn arrow" href="#quote">
-            무료 견적 받기{" "}
-          </a>
-        </div>
-      </header>
-
-      <main id="top">
-        {/* 첫 화면 */}
-        <section className="hero center" aria-labelledby="h1">
-          <div className="wrap">
-            <p className="eyebrow">홈페이지 제작</p>
-            <h1 id="h1">우리 회사를 가장 잘 보여주는 홈페이지</h1>
-            <p className="lead">기획부터 디자인, 개발, 오픈 뒤 관리까지. 그리다가 처음부터 끝까지 함께 그립니다.</p>
-            <div className="ctas">
-              <a className="btn arrow" href="#quote">
-                무료 견적 받기{" "}
-              </a>
-              <KakaoButton label="카카오톡 상담" />
-            </div>
-          </div>
-          <div className="wrap">
-            <div className="media">
-              <HeroMedia />
-            </div>
-          </div>
         </section>
-
-        {/* 섹션 바로가기 */}
-        <div className="subnav">
-          <div className="wrap">
-            <b>그리다 살펴보기</b>
-            <a href="#services">서비스</a>
-            <a href="#works">작업물</a>
-            <a href="#process">제작 과정</a>
-            <a href="#faq">자주 묻는 질문</a>
-            <a href="#quote">무료 견적</a>
-          </div>
-        </div>
 
         {/* 서비스 */}
         <section className="band" id="services" aria-labelledby="h-svc">
