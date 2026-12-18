@@ -79,7 +79,7 @@ header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .wbtn:hover { background: #f0efed; }
 .hero .btn.kk { border-radius: 2px; min-height: 60px; padding: 0 32px; }
 /* 첫 화면 아래 태블릿 */
-.device-wrap { position: relative; margin-top: clamp(40px, 9vh, 96px); padding: 0 max(4vw, 16px) clamp(80px, 12vh, 140px); }
+.device-wrap { position: relative; margin-top: clamp(80px, 17vh, 180px); padding: 0 max(4vw, 16px) clamp(80px, 12vh, 140px); }
 .device { width: 67%; max-width: 830px; margin: 0 auto; background: #0d0d0d; border-radius: clamp(28px, 3vw, 46px); padding: clamp(10px, 1.3vw, 20px); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
 .screen { position: relative; aspect-ratio: 16 / 10; background: #22120a; border-radius: clamp(18px, 2vw, 30px); overflow: hidden; display: grid; place-items: center; }
 .shots { position: absolute; top: 50%; left: 50%; width: 52%; aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
@@ -107,6 +107,15 @@ header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 700px) { .device { width: 100%; } }
 @media (max-width: 600px) { .screen { aspect-ratio: 3 / 4; } .shots { width: 84%; } .roll { font-size: 40px; } .pill { bottom: 88px; } .pill a { padding: 10px 14px; font-size: 15px; } .pill.compact > button { min-height: 52px; padding: 0 28px; } }
 @media (prefers-reduced-motion: reduce) { .track, .shot, .word { transition: none; } }
+
+/* 서비스: 위는 흰색 제목 띠, 아래는 소파 색 바탕 */
+.band-head { padding-block: clamp(64px, 8vw, 128px); }
+.sofa { --sofa: #a5602e; background: var(--sofa); color: #fff; }
+.sofa .split { margin-top: 0; }
+.sofa .feats { border-top-color: rgba(255,255,255,.4); }
+.sofa .feats article { border-bottom-color: rgba(255,255,255,.28); }
+.sofa .feats p { color: rgba(255,255,255,.85); }
+.sofa .pic { background: #8f5024; }
 
 /* 서비스: 왼쪽 글, 오른쪽 큰 그림 */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 80px); }

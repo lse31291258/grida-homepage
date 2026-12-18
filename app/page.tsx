@@ -42,21 +42,34 @@ export default function Home() {
         </section>
 
         {/* 서비스 */}
-        <section className="band" id="services" aria-labelledby="h-svc">
-          <div className="wrap">
-            <h2 id="h-svc">필요한 모든 것을 한곳에서</h2>
-            <p className="lead">처음 만드는 홈페이지부터 오래된 사이트의 새 단장, 오픈 뒤의 관리까지 그리다에 맡기세요.</p>
-            <div className="split">
-              <div className="feats">
-                {services.map((s) => (
-                  <article key={s.title}>
-                    <h3>{s.title}</h3>
-                    <p>{s.desc}</p>
-                  </article>
-                ))}
+        <section id="services" aria-labelledby="h-svc">
+          {/* 위: 흰색 띠에 제목 */}
+          <div className="band-head">
+            <div className="wrap headrow">
+              <div>
+                <h2 id="h-svc">필요한 모든 것을 한곳에서</h2>
+                <p className="lead">처음 만드는 홈페이지부터 오래된 사이트의 새 단장, 오픈 뒤의 관리까지 그리다에 맡기세요.</p>
               </div>
-              <div className="pic">
-                <ServicesMedia />
+              <a className="btn line arrow" href="#quote">
+                무료 견적 받기{" "}
+              </a>
+            </div>
+          </div>
+          {/* 아래: 메인 사진 소파 색 바탕 */}
+          <div className="band sofa">
+            <div className="wrap">
+              <div className="split">
+                <div className="feats">
+                  {services.map((s) => (
+                    <article key={s.title}>
+                      <h3>{s.title}</h3>
+                      <p>{s.desc}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="pic">
+                  <ServicesMedia />
+                </div>
               </div>
             </div>
           </div>
