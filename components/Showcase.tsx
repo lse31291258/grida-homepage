@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Thumb } from "@/components/Art";
-import { works } from "@/lib/site";
+import { scenes } from "@/components/Scenes";
 
 const words = ["카페", "치과", "쇼핑몰", "인테리어", "법률 사무소"];
-const LINE = 1.25; // 단어 한 줄 높이(em)
+const LINE = 1.9; // 단어 한 줄 높이(em). 레퍼런스처럼 줄 간격을 넓게 둡니다.
 
-// 첫 화면 아래 큰 화면 틀: 업종 이름이 위아래로 굴러가며 바뀌고, 가운데 홈페이지 예시도 함께 바뀝니다
+// 첫 화면 아래 태블릿: 업종 이름이 위아래로 굴러가며 바뀌고, 가운데 그림도 함께 바뀝니다
 export default function Showcase() {
   const [i, setI] = useState(0);
   // null 이면 자동: 움직임 줄이기 설정을 켠 방문자에게는 멈춘 상태로 보여줍니다
@@ -34,9 +33,9 @@ export default function Showcase() {
       <div className="device">
         <div className="screen">
           <div className="shots" aria-hidden="true">
-            {works.slice(0, words.length).map((w, n) => (
-              <div key={w.title} className={n === i ? "shot on" : "shot"}>
-                <Thumb colors={w.colors} kind={w.kind} />
+            {scenes.map((Scene, n) => (
+              <div key={n} className={n === i ? "shot on" : "shot"}>
+                <Scene />
               </div>
             ))}
           </div>
